@@ -94,6 +94,8 @@ html[lang=ar] .hero .sub{font-style:normal}
 .tile .im{aspect-ratio:4/5;background:var(--paper);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:18px}
 .tile img{width:100%;height:100%;object-fit:contain;transition:transform .8s ease}
 .tile:hover img{transform:scale(1.04)}
+.tile .im.rot{position:relative}.tile .im.rot img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px);opacity:0;transition:opacity 1.4s ease,transform .8s ease}.tile .im.rot img.on{opacity:1}
+.tile .dots{position:absolute;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:6px}.tile .dots i{width:5px;height:5px;border-radius:50%;background:#c9b9a3;transition:background .6s}.tile .dots i.on{background:#7a5236}
 .tile h3{font-size:25px;margin-top:14px}
 .tile p{margin:2px 0 0;color:var(--mute)}
 /* works */
@@ -323,7 +325,8 @@ getintouch:"يسعدنا تواصلكم",cintro:"للاقتناء، أو لمش�
 rights:"© هبة عيسى · جميع الحقوق محفوظة",langbtn:"English",details:"تفاصيل اللوحة"}};
 let L='en';try{L=localStorage.getItem('lang')||(navigator.language||'').startsWith('ar')&&'ar'||'en'}catch(e){}
 const $=s=>document.querySelector(s);
-function tile(c){return `<a class="tile" href="#/collections/${c.id}"><div class="im"><img loading="lazy" src="/img/${c.cover}-s.webp" alt="${c.en}"></div><h3>${L=='ar'?c.ar:c.en}</h3><p class="ui">${T[L].pieces(c.works.length)}</p></a>`}
+function tile(c){const ws=[c.works.find(w=>w.img==c.cover)||c.works[0],...c.works.filter(w=>w.img!=c.cover)];return `<a class="tile" href="#/collections/${c.id}"><div class="im rot">${ws.map((w,i)=>`<img class="${i?'':'on'}" loading="lazy" src="/img/${w.img}-s.webp" alt="${w.en} — ${c.en}">`).join('')}${ws.length>1?`<span class="dots">${ws.map((w,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`:''}</div><h3>${L=='ar'?c.ar:c.en}</h3><p class="ui">${T[L].pieces(c.works.length)}</p></a>`}
+(function(){let t=0;setInterval(()=>{t++;document.querySelectorAll('.tile .im.rot').forEach((m,k)=>{const im=m.querySelectorAll('img');if(im.length<2||(t+k)%2)return;const d=m.querySelectorAll('.dots i');let i=[...im].findIndex(x=>x.classList.contains('on'));im[i].classList.remove('on');d[i]&&d[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');d[i]&&d[i].classList.add('on')})},1800)})();
 function renderColl(id){const c=DATA.find(x=>x.id==id)||DATA[0];
  $('#ctitle').textContent=L=='ar'?c.ar:c.en;$('#calt').textContent=L=='ar'?c.en:c.ar;
  $('#cstmt').innerHTML=c.stmt?`<button class="stbtn" type="button"><b>${L=='ar'?c.stmt_ar:c.stmt_en}</b><span>${L=='ar'?'البيان العام للمجموعة · Collection statement':'Collection statement · البيان العام'}</span></button>`:'';if(c.stmt)$('#cstmt .stbtn').onclick=()=>openCollStmt(c);

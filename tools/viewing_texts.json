@@ -1,0 +1,36 @@
+{
+ "_rooms_order": ["divine", "rose", "muttasila", "dolls"],
+ "divine": {
+  "intro_ar": "في «متصلة» تتحوّل أسماء الله الحسنى إلى ضوء ولون وإيقاع. كل لوحة تفتح للروح الإنسانية بابًا صغيرًا نحو الاتصال: اسم يُكتب في خصلة شعر، أو يسكن ساعة، أو يتنفّس في مساحة زرقاء. هنا تمشون بين الأعمال واحدًا تلو الآخر، كما تمشون في قاعة هادئة.",
+  "intro_en": "In Muttasila, the Divine Names become light, colour and rhythm. Each work opens a small door for the human spirit toward connection. Walk through the works one by one, as you would through a quiet room.",
+  "hero": "hero-nay",
+  "order": ["divine-sa-a", "divine-turquoise", "divine-al-tasami", "divine-purple-duality", "muttasila-mirror-of-the-soul-diptych", "divine-nay"],
+  "pause_before": "divine-nay",
+  "pause": "في عصر متتابع متسارع.. اخترتُ اللحظة.. أحليها وأحللها بشيء من البطء.. اللحظة تصنع الذاكرة عندما تتحول لماضي، واللحظة تصنع الخيال حين تتحول لمستقبل."
+ },
+ "rose": {
+  "intro_ar": "«أن تكوني وردة» تأمّلٌ في طاقة الوردة الداخلية: تنتحي نحو النور، وتتشبّث بفرعها فتصل إلى جذورها، وتحمي نفسها بشوكها، وتتجدّد كل موسم. في كل لوحة هنا تقف الروح الإنسانية أمام مرآتها الزهرية، وتتعلّم أن تتفتّح.",
+  "intro_en": "To Be a Rose is a meditation on the rose’s inner energy: it leans toward the light, holds to its stem down to its roots, guards itself with its thorns and renews itself every season. In each work the human spirit stands before its floral mirror and learns to bloom."
+ },
+ "muttasila": {
+  "intro_ar": "«متصلة» مجموعة عن الخيوط الخفية التي تصل الروح الإنسانية بما تحب: بالأجنحة، وبالانتظار، وبالبيت الأول وحكاياته. أعمال تُرى على مهل، وكل تفصيلة فيها تقود إلى التي بعدها.",
+  "intro_en": "Muttasila is about the hidden threads that connect the human spirit to what it loves: wings, waiting, and the first home with its stories. Works to be seen slowly, each detail leading to the next."
+ },
+ "dolls": {
+  "intro_ar": "«الدمى العتيقة» توثّق طفولة بريئة وجمالًا كلاسيكيًا قديمًا، مستلهمة من دمى الثمانينيات والتسعينيات، حين كانت الدمية رفيقة البنت الأولى وحارسة ذاكرتها. هنا تعود الدمية حضورًا في الذاكرة الجمعية، وتوقظ الطفلة التي ما زالت تبتسم وتنتظر من يُصغي إليها.",
+  "intro_en": "The Antique Dolls document an innocent childhood and an old classical beauty, inspired by the dolls of the 1980s and 90s, when a doll was a girl’s first companion and the keeper of her memories. Here the doll returns as a presence in collective memory."
+ },
+ "works": {
+  "divine-sa-a": ["من اسم الله «الواسع»: مساحة تتنفّس فيها الروح الإنسانية، ولون أزرق يتّسع كلما اقتربت منه العين، داخل إطار أزرق يحتضن هذا الاتساع.", "From the Divine Name Al-Wasi‘, the All-Encompassing: a space where the human spirit can breathe."],
+  "divine-turquoise": ["«الودود» و«العزيز» في لوحة واحدة: لين المحبة وثبات العزة، مكتوبان على درجات التركواز.", "Al-Wadud and Al-Aziz together: the tenderness of love and the steadiness of strength, written in turquoise."],
+  "divine-al-tasami": ["امتداد أفقي بطول متر كامل، تصعد فيه الألوان كما تصعد الروح حين تخفّ.", "A full metre of horizon, where colour rises the way the spirit rises when it grows light."],
+  "divine-purple-duality": ["لوحتان متتاليتان تتحاوران بالبنفسجي، كل واحدة تكمل جملة الأخرى.", "Two consecutive panels in conversation, each completing the other’s sentence."],
+  "muttasila-mirror-of-the-soul-diptych": ["وجهان في إطارين أزرقين عتيقين، يحملان «الحكيم» و«الوهّاب» و«اللطيف»، وكل وجه مرآة لما يسكن الداخل. أكريليك وذهب على كانفاس.", "Two faces in antique blue frames carrying Al-Hakim, Al-Wahhab and Al-Latif, each a mirror of what lives within."],
+  "divine-nay": ["آلة زمن من نوع آخر: ساعات مرسومة، وفتاة تعزف الناي، وطائر، وتيار ماء أزرق، وأسماء الله الحسنى مكتوبة بالأبيض في خصلات شعرها. الزمن هنا حلزوني تراكمي، اللحظة فيه تُعاش بعمق فتمتلئ.", "A different kind of time machine: painted clocks, a girl playing the nay, a bird, a stream of blue water, and the Divine Names written in white through her hair. Here time is a spiral, and every moment is lived in depth."],
+  "muttasila-i-am-waiting-for-you": ["فتاة أقراطها ساعات صغيرة؛ الانتظار هنا زينة تحملها الروح بصبر وجمال.", "A girl whose earrings are small clocks: waiting worn as an ornament, with patience and grace."],
+  "rose-sunflowers-of-the-house": ["عبّاد الشمس والورود في إبريق أبيض، ومزهرية نحاسية، وأكواب خضراء على سجادة حمراء منقوشة. الأخضر يوازن دفء الأصفر والبرتقالي، فيصير البيت كله شمسًا.", "Sunflowers and roses in a white jug, a brass vase and green cups on a red patterned rug. The greens balance the warm yellows, and the whole house becomes a sun."],
+  "dolls-her-doll": ["دمية عتيقة حقيقية من أوائل الثمانينيات، ألبستها الفنانة قبعة نحتية تتشكّل في الهواء، ثم رسمتها بالزيت.", "A real antique doll from the early 1980s, dressed by the artist in a sculptural hat that takes shape in the air, then painted in oils."],
+  "dolls-my-doll": ["«دميتي الشاهدة على كل شيء..» دمية طفولة الفنانة نفسها، رسمتها لتحيي الطفلة التي ما زالت تبتسم وتنتظر من يُصغي إليها.", "“My doll, witness to everything…” The artist’s own childhood doll, painted to revive the child within who still smiles and waits to be heard."],
+  "dolls-russian-dolls-diptych": ["دميتان على أرضٍ ذهبية بين الفن الفطري ولمسات الواقعية السحرية: قطة وسمكة وطيور ترافق الدمى، وعيون واسعة تطلّ على عوالم داخلية هادئة. في إطارين ذهبيين كلاسيكيين.", "Two dolls on a golden ground, between naïve art and magical realism: a cat, a fish and birds as companions, and wide eyes opening onto quiet inner worlds."]
+ }
+}

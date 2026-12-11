@@ -139,6 +139,9 @@ def room(c, P, home, rooms_href, skip_video=set(), X=None):
         if w.get('vid') and w['vid'] not in skip_video:
             parts = [f"{P}video/{w['vid']}-{i}.mp4" for i in range(1, w['vp'] + 1)] if w.get('vp') else [f"{P}video/{w['vid']}.mp4"]
             out += f' <figure class="film rv"><video src="{parts[0]}" data-parts="{"|".join(parts)}" muted loop playsinline preload="metadata"></video><figcaption>جولة قريبة حول العمل</figcaption></figure>\n'
+        if w.get('v') and w['img'] in ('muttasila-i-am-waiting-for-you',):
+            vs = ''.join(f'<img src="{P}img/v/{w["img"]}-{i}.webp" data-z="{P}img/v/{w["img"]}-{i}.webp" loading="lazy" alt="" style="aspect-ratio:auto;object-fit:contain">' for i in range(1, w['v'] + 1))
+            out += f' <div class="dt rv"><h4>مع الفنانة · With the artist</h4><div class="row" style="grid-template-columns:repeat({min(w["v"],2)},1fr)">{vs}</div></div>\n'
         if w.get('d'):
             imgs = ''.join(f'<img src="{P}img/d/{w["img"]}-{i}-s.webp" data-z="{P}img/d/{w["img"]}-{i}.webp" loading="lazy" alt="">' for i in range(1, w['d'] + 1))
             out += f' <div class="dt rv"><h4>تفاصيل عن قرب · Details</h4><div class="row" style="grid-template-columns:repeat({w['d']},1fr)">{imgs}</div></div>\n'

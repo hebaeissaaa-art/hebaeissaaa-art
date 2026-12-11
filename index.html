@@ -266,7 +266,7 @@ html[lang=ar] .vband h1,html[lang=ar] .vband h2{font-size:clamp(80px,9vw,124px);
 .clin{max-width:680px;margin:auto}.clin img{height:64px;margin:0 auto 10px}.clist h2{font-size:42px;margin-bottom:10px}.clist p{color:var(--mute)}
 .clist .btns{justify-content:center;margin:22px 0 10px}.clist .small{font-size:15px}
 html[lang=ar] .clist h2{font-size:60px}
-#sv{position:fixed;inset:0;z-index:9999;background:rgba(28,20,16,.94);overflow-y:auto;-webkit-overflow-scrolling:touch}#sv .svin{width:min(820px,100%);margin:0 auto;padding:0 0 40px;line-height:0}#sv .svin img{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#sv .svx{position:fixed;top:14px;left:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(28,20,16,.6);color:#fff;font-size:26px;line-height:1;cursor:pointer}</style>
+#sv{position:fixed;inset:0;z-index:9999;background:rgba(28,20,16,.94);overflow-y:auto;-webkit-overflow-scrolling:touch}#sv .svin{width:min(820px,100%);margin:0 auto;padding:0 0 40px;line-height:0}#sv .svin img{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#sv .svx{position:fixed;top:14px;left:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(28,20,16,.6);color:#fff;font-size:26px;line-height:1;cursor:pointer}.rel{margin:46px auto 6px;max-width:760px;text-align:center;border-top:1px solid #e6dccf;padding-top:22px}.rel h2{font-family:Jomhuria,serif;font-weight:400;font-size:34px;line-height:.8;color:#3f2819;margin:0}#wrel .relsub{color:#8a6a55;font-size:12px !important;margin:4px 0 14px;letter-spacing:.03em}.relg{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.relc{display:block;width:84px;text-decoration:none;color:#3f2819;opacity:.85;transition:opacity .3s}.relc:hover{opacity:1}.relc .ri{display:flex;align-items:center;justify-content:center;width:84px;height:84px;background:#fff;border:1px solid #e6dccf;overflow:hidden}.relc .ri img{max-width:100%;max-height:100%;object-fit:contain}.relc b{display:block;font-weight:600;font-size:11.5px;line-height:1.35;margin-top:5px}#wrel .relc .rm{display:block;font-size:10.5px !important;color:#8a6a55;margin-top:1px}.relc .rd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b3261e;margin-inline-end:4px;vertical-align:middle}</style>
 </head>
 <body>
 <header><div class="bar">
@@ -338,7 +338,7 @@ html[lang=ar] .clist h2{font-size:60px}
 </section>
 <section class="page" id="p-work">
  <div class="pagehead"><p class="kicker ui" id="wkick"></p><h1 id="wtitle"></h1><p id="walt"></p></div>
- <div class="wrap"><div class="works one" id="wone"></div><a class="back ui" id="wback" href="#/collections"></a></div>
+ <div class="wrap"><div class="works one" id="wone"></div><div class="rel" id="wrel"></div><a class="back ui" id="wback" href="#/collections"></a></div>
 </section>
 <section class="page" id="p-contact">
  <div class="pagehead"><p class="kicker ui" data-t="getintouch"></p><h1 data-t="contact"></h1><p data-t="cintro"></p></div>
@@ -409,6 +409,7 @@ function renderColl(id){const c=DATA.find(x=>x.id==id)||DATA[0];
 function renderWorkPage(slug){let c,w;DATA.forEach(x=>x.works.forEach(y=>{if(wslug(y)==slug){c=x;w=y}}));if(!w){location.hash='#/collections';return}
  $('#wkick').innerHTML=`<a href="#/collections/${c.id}">${L=='ar'?c.ar:c.en}</a>`;$('#wtitle').textContent=L=='ar'?w.ar:w.en;$('#walt').textContent=L=='ar'?w.en:w.ar;
  $('#wone').innerHTML=workHTML(w);bindWorks([w]);$('#wback').href=`#/collections/${c.id}`;$('#wback').textContent=L=='ar'?`كل أعمال ${c.ar}`:`All works in ${c.en}`;
+ const R=c.works.filter(y=>y!==w);$('#wrel').innerHTML=R.length?`<h2>${L=='ar'?'لوحات ذات صلة':'Related works'}</h2><p class="relsub ui">${L=='ar'?'من '+c.ar:'From '+c.en}</p><div class="relg">${R.map(y=>`<a class="relc" href="#/work/${wslug(y)}"><span class="ri"><img loading="lazy" src="/img/${y.img}-s.webp" alt="${y.en} — ${y.ar} · Heba Eissa"></span><b>${L=='ar'?y.ar:y.en}</b><span class="rm ui">${y.sold?`<i class="rd"></i>${L=='ar'?'مقتناة':'Acquired'}`:(y.year||'')}</span></a>`).join('')}</div>`:'';
  document.title=(L=='ar'?w.ar:w.en)+' | Heba Eissa'}
 function zoomOpen(src){const z=$('#zv'),im=z.querySelector('img');z.classList.remove('z');im.style.width='';im.src=src;$('#zv .hint').textContent=L=='ar'?'اضغطوا على الصورة للتكبير':'Tap the image to zoom';z.classList.add('on');document.body.style.overflow='hidden'}
 function zoomClose(){$('#zv').classList.remove('on','z');if(!$('#lb').classList.contains('on'))document.body.style.overflow=''}

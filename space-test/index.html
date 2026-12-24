@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار جاهزية فضائكِ الفني · Bentalwarda Art Academy</title>
+<meta name="claude:search" content="اختبار عربي تفاعلي قصير من تسعة أسئلة لفنانة تشكيلية: تجيب سؤالًا في كل شاشة، فتظهر لها نسبة جاهزيتها في دائرة وثلاثة أشرطة ووصف لمرحلتها ونصيحة عملية، وزر يرسل النتيجة على واتساب. بألوان الأكاديمية البنية والوردية الدافئة وخط نسخ.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="اختبار مجاني قصير يقيس جاهزيتكِ كفنانة لبناء فضائكِ الفني الخاص.">
+<style>
+@font-face{font-family:P;src:url('panorama.otf') format('opentype');font-display:swap}
+:root{--co:#5E4236;--bl:#F4D8CE;--te:#B5655A;--ta:#CF9F7D;--bg:#FBF3EE;--line:#E8D3C9;--soft:#8a6b5e}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--co);font-family:P,serif;font-feature-settings:"calt" 1;word-spacing:3px;-webkit-text-size-adjust:100%}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 85% 0%,#F4D8CE 0,transparent 45%),radial-gradient(circle at 0% 100%,#f3dccf 0,transparent 40%),var(--bg)}
+.wrap{width:100%;max-width:560px;padding:22px 20px 40px;flex:1;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--soft)}
+.top img{height:46px}
+.en{font-family:Georgia,serif;word-spacing:0;font-size:.9em}
+.sw{font-feature-settings:"swsh" 1,"calt" 1}
+h1{font-size:46px;line-height:1.35;font-weight:normal;margin:26px 0 8px;color:var(--co)}
+h2{font-size:31px;line-height:1.5;font-weight:normal;margin:6px 0 18px}
+p{font-size:21px;line-height:1.75}
+.muted{color:var(--soft)}
+.screen{display:none;flex-direction:column;flex:1;animation:in .45s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px 22px 26px;box-shadow:0 14px 34px rgba(94,66,54,.08)}
+input[type=text]{width:100%;font:22px P,serif;padding:12px 18px 18px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--co);outline:none;margin-top:10px}
+input[type=text]:focus{border-color:var(--te)}
+.btn{display:block;width:100%;border:0;border-radius:40px;background:var(--te);color:#fff;font:24px P,serif;padding:10px 20px 20px;margin-top:22px;cursor:pointer;text-align:center;text-decoration:none;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.dark{background:var(--co)}
+.btn.ghost{background:transparent;color:var(--co);border:2px solid var(--line)}
+.prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:22px 0 6px}
+.prog i{display:block;height:100%;background:var(--te);border-radius:8px;transition:width .4s}
+.step{font-size:18px;color:var(--soft)}
+.pill{align-self:flex-start;display:inline-block;font-size:17px;color:#fff;background:var(--ta);border-radius:30px;padding:0 16px 6px;margin-top:14px}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{text-align:right;font:21px P,serif;line-height:1.5;color:var(--co);background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 20px 16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ta)}
+.opt.sel{border-color:var(--te);background:#fdf1ec}
+.back{background:none;border:0;font:19px P,serif;color:var(--soft);margin-top:18px;cursor:pointer;align-self:flex-start;padding:4px 0}
+.res-card{background:linear-gradient(160deg,#fff 0,#fff 55%,#fbeae3 100%);border:2px solid var(--line);border-radius:30px;padding:24px 22px 26px;text-align:center;box-shadow:0 18px 40px rgba(94,66,54,.12)}
+.ring{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:normal;color:var(--co);padding-bottom:10px}
+.cat{display:inline-block;background:var(--co);color:#fff;border-radius:40px;font-size:24px;padding:4px 26px 14px;margin:8px 0 14px}
+.bars{text-align:right;margin-top:10px}
+.bar{margin:12px 0}
+.bar .l{display:flex;justify-content:space-between;font-size:19px}
+.bar .t{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar .t i{display:block;height:100%;border-radius:12px;width:0;transition:width 1s ease}
+.tip{background:#fff;border:2px dashed var(--ta);border-radius:22px;padding:16px 20px 20px;margin-top:18px;text-align:right}
+.tip h3{font-size:22px;font-weight:normal;color:var(--te);margin-bottom:4px}
+.foot{font-size:15px;color:var(--soft);text-align:center;padding:16px 0 8px}
+.sig{font-size:17px;color:var(--soft);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><img src="logo.png" alt=""><span class="en">Bentalwarda Art Academy</span></div>
+
+ <!-- intro -->
+ <section class="screen on" id="intro">
+  <h1 class="sw">اختبار جاهزية<br>فضائك الفني</h1>
+  <p>اختبار قصير من ٩ أسئلة، تعرفين بعده أين تقفين كفنانة، وما الخطوة الأقرب لكِ لتبني مساحتكِ الخاصة.</p>
+  <p class="muted" style="margin-top:6px">يستغرق ٣ دقائق، ونتيجتكِ تظهر لكِ فورًا 🤍</p>
+  <div class="card" style="margin-top:22px">
+   <p>اسمكِ الأول</p>
+   <input type="text" id="name" placeholder="مثلًا: نورة" autocomplete="given-name">
+   <button class="btn" id="start" disabled>ابدئي الاختبار</button>
+  </div>
+ </section>
+
+ <!-- question -->
+ <section class="screen" id="quiz">
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="step" id="stepn"></div>
+  <span class="pill" id="axis"></span>
+  <h2 id="qtext"></h2>
+  <div class="opts" id="opts"></div>
+  <button class="back" id="back">→ السؤال السابق</button>
+ </section>
+
+ <!-- result -->
+ <section class="screen" id="result">
+  <div class="res-card" id="rcard">
+   <div class="sig">نتيجة <span id="rname"></span></div>
+   <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8D3C9" stroke-width="11"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#B5655A" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset 1.2s ease"/></svg><b id="pct"></b></div>
+   <div class="step">جاهزية فضائكِ الفني</div>
+   <div class="cat sw" id="cat"></div>
+   <p id="cattext"></p>
+   <div class="bars" id="bars"></div>
+   <div class="sig"><span class="en">Bentalwarda Art Academy</span> | فضاء الفنانة</div>
+  </div>
+  <div class="tip"><h3>خطوتكِ من اليوم</h3><p id="tip"></p></div>
+  <a class="btn" id="wa" target="_blank" rel="noopener"></a>
+  <p class="muted" id="wanote" style="font-size:18px;text-align:center;margin-top:10px"></p>
+  <button class="btn ghost" id="again">إعادة الاختبار</button>
+ </section>
+
+ <div class="foot"><span class="en">Bentalwarda Art Academy</span> | فضاء الفنانة</div>
+</div>
+
+<script>
+/* رقم واتساب الأكاديمية بالصيغة الدولية بدون + */
+const WA = "966595240253";
+
+const AX = {c:"مسيرتكِ ومجموعتكِ", p:"تموضعكِ وبيانكِ", s:"مساحتكِ"};
+const Q = [
+ {ax:"c", t:"منذ متى تمارسين الرسم بانتظام؟", o:["أقل من سنة","من سنة إلى ٣ سنوات","من ٣ إلى ٥ سنوات","أكثر من ٥ سنوات"]},
+ {ax:"c", t:"هل لديكِ مجموعة فنية؟ (٦ لوحات أو أكثر تجمعها فكرة واحدة)", o:["لم أبدأ اللوحات بعد","لديّ لوحات متفرقة","أعمل عليها الآن","نعم، مكتملة"]},
+ {ax:"c", t:"كم لوحة تنتجين في السنة تقريبًا؟", o:["أقل من ٥","من ٥ إلى ١٠","من ١٠ إلى ٢٠","أكثر من ٢٠"]},
+ {ax:"p", t:"لو سألكِ أحد: «لوحاتكِ تتحدث عن ماذا؟»، بماذا تجيبين؟", o:["أحتار في الإجابة","أصف الألوان والأشكال","أذكر فكرة عامة","عندي جملة واضحة عن قضيتي"]},
+ {ax:"p", t:"هل لديكِ بيان فني مكتوب؟", o:["ليس بعد","أفكار في ذهني","مسودة","مكتوب وأستخدمه"]},
+ {ax:"s", t:"أين يرى الناس أعمالكِ اليوم؟", o:["أحتفظ بها لنفسي","في حسابي الشخصي بين صوري","في صفحة فنية خاصة بأعمالي","في صفحة فنية وموقع أو معارض"]},
+ {ax:"s", t:"هل عرضتِ أعمالكِ في معرض؟", o:["لم أعرض بعد","أونلاين فقط","معارض جماعية","معرض شخصي"]},
+ {ax:null, t:"ما أكبر تحدٍّ يواجهكِ الآن؟", o:["كتابة البيان","بناء موقع","صناعة المحتوى","الوصول للمقتنين","الثقة في عرض أعمالي"]},
+ {ax:null, t:"كم ساعة في الأسبوع تستطيعين تخصيصها لبناء فضائكِ؟", o:["أقل من ساعتين","ساعتان","من ٣ إلى ٥ ساعات","أكثر من ٥ ساعات"]}
+];
+const CAT = {
+ ready:{n:"فنانة جاهزة تبني فضاءها", d:"عندكِ ما تبنين عليه: مجموعة مكتملة وتجربة حقيقية. الخطوة القادمة أن تصنعي لأعمالكِ مساحة تليق بها، و«فضاء الفنانة» صُممت لهذه المرحلة بالذات.", b:"احجزي مكانكِ في المقاعد الأولى", w:"أرغب في حجز مكاني في المقاعد الأولى من دورة «فضاء الفنانة»", note:"الدورة تنطلق يوم ١ يناير، ويصلكِ لينكها أولًا عند الإطلاق"},
+ near:{n:"فنانة على أعتاب فضائها", d:"أنتِ في الطريق الصحيح. اكتمال مجموعتكِ هو مفتاح خطوتكِ القادمة، ومكانكِ في «فضاء الفنانة» محفوظ للدفعة التالية.", b:"اسألي عن الخطوة المناسبة لكِ الآن", w:"أرغب في معرفة الدورة المناسبة لي الآن، وحفظ مكاني في الدفعة التالية من «فضاء الفنانة»", note:"نرسل لكِ الدورة الأنسب لمرحلتكِ"},
+ start:{n:"فنانة في بداية رحلتها", d:"كل فنانة بدأت من هنا. أجمل ما تفعلينه الآن أن تبني يدكِ ولغتكِ الفنية، وفضاؤكِ ينتظركِ في المرحلة القادمة.", b:"تعرّفي على دورات التأسيس", w:"أرغب في التعرف على دورات التأسيس المناسبة لي", note:"نرسل لكِ الدورة الأنسب لبدايتكِ"}
+};
+const TIP = {
+ c:"خصّصي وقتًا ثابتًا للرسم كل أسبوع، واختاري فكرة واحدة تعودين إليها في كل لوحة. المجموعة تولد من الاستمرار.",
+ p:"اكتبي جملة واحدة تجيب: «لوحاتي تتحدث عن…». ضعيها أمامكِ في المرسم، وعدّليها كلما وضحت لكِ أكثر.",
+ s:"اجمعي أعمالكِ في مكان واحد يحمل اسمكِ الفني، حتى يجدها كل من يبحث عنكِ في مكانها."
+};
+
+const ar = n => String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const $ = id => document.getElementById(id);
+let ans = Array(Q.length).fill(null), i = 0, name = "";
+
+$("name").addEventListener("input",e=>{$("start").disabled = !e.target.value.trim()});
+$("name").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.trim())$("start").click()});
+$("start").onclick = ()=>{name = $("name").value.trim(); show("quiz"); render();};
+$("back").onclick = ()=>{ if(i>0){i--;render();} else show("intro"); };
+$("again").onclick = ()=>{ans.fill(null); i=0; show("intro");};
+
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); scrollTo({top:0,behavior:"smooth"});}
+
+function render(){
+ const q = Q[i];
+ $("pbar").style.width = (i/Q.length*100)+"%";
+ $("stepn").textContent = "السؤال "+ar(i+1)+" من "+ar(Q.length);
+ $("axis").textContent = q.ax ? AX[q.ax] : "يساعدنا نفهم احتياجكِ";
+ $("qtext").textContent = q.t;
+ const box = $("opts"); box.innerHTML = "";
+ q.o.forEach((t,k)=>{
+  const b = document.createElement("button"); b.className = "opt"+(ans[i]===k?" sel":""); b.textContent = t;
+  b.onclick = ()=>{ ans[i]=k; b.classList.add("sel"); setTimeout(()=>{ if(i<Q.length-1){i++;render();} else result(); },260); };
+  box.appendChild(b);
+ });
+ $("quiz").classList.remove("on"); void $("quiz").offsetWidth; $("quiz").classList.add("on");
+}
+
+function result(){
+ const sc = {c:[0,0],p:[0,0],s:[0,0]};
+ Q.forEach((q,k)=>{ if(q.ax){ sc[q.ax][0]+=ans[k]; sc[q.ax][1]+=3; } });
+ const tot = Object.values(sc).reduce((a,v)=>a+v[0],0), max = Object.values(sc).reduce((a,v)=>a+v[1],0);
+ const pct = Math.round(tot/max*100);
+ const yrs = ans[0], coll = ans[1];
+ let c = "start";
+ if(coll===3 && yrs>=1) c = "ready";
+ else if(coll===2 || coll===3 || (coll===1 && yrs>=2)) c = "near";
+ const C = CAT[c];
+ const per = k => Math.round(sc[k][0]/sc[k][1]*100);
+ const weak = ["c","p","s"].reduce((a,k)=> per(k)<per(a)?k:a ,"c");
+
+ $("rname").textContent = name;
+ $("pct").textContent = ar(pct)+"٪";
+ $("cat").textContent = C.n; $("cattext").textContent = C.d;
+ $("bars").innerHTML = ["c","p","s"].map(k=>`<div class="bar"><div class="l"><span>${AX[k]}</span><span>${ar(per(k))}٪</span></div><div class="t"><i data-w="${per(k)}" style="background:${k==="c"?"#5E4236":k==="p"?"#B5655A":"#CF9F7D"}"></i></div></div>`).join("");
+ $("tip").textContent = TIP[weak];
+ $("wa").textContent = C.b; $("wanote").textContent = C.note;
+
+ const lines = [
+  "مرحبًا 🤍 أنا "+name+"، أكملتُ اختبار جاهزية فضائي الفني.",
+  "",
+  "النتيجة: "+C.n+" ("+pct+"٪)",
+  AX.c+": "+per("c")+"٪",
+  AX.p+": "+per("p")+"٪",
+  AX.s+": "+per("s")+"٪",
+  "",
+  "إجاباتي:",
+  ...Q.map((q,k)=>"• "+q.t.replace(/\s*\(.*\)/,"")+" ← "+q.o[ans[k]]),
+  "",
+  C.w
+ ];
+ $("wa").href = "https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
+
+ show("result");
+ requestAnimationFrame(()=>setTimeout(()=>{
+  $("arc").style.strokeDashoffset = 326.7*(1-pct/100);
+  document.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%");
+ },150));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميزان الفن · قيم لوحتكِ · Bentalwarda Art Academy</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ارفعي صورة لوحتكِ وشوفي قراءة بصرية للقيم الفنية التسعة من قاموس الفن.">
+<style>
+@font-face{font-family:P;src:url('panorama.otf') format('opentype');font-display:swap}
+:root{--co:#5E4236;--bl:#F4D8CE;--te:#B5655A;--ta:#CF9F7D;--bg:#FBF3EE;--line:#E8D3C9;--soft:#8a6b5e;--ok:#7a8f5a}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--co);font-family:P,Georgia,serif;word-spacing:3px;-webkit-text-size-adjust:100%}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 85% 0%,#F4D8CE 0,transparent 45%),radial-gradient(circle at 0% 100%,#f3dccf 0,transparent 40%),var(--bg)}
+.wrap{width:100%;max-width:620px;padding:22px 20px 50px}
+.top{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--soft)}
+.top img{height:46px;width:46px;border-radius:50%;object-fit:cover}
+.en{font-family:Georgia,serif;word-spacing:0;font-size:.9em}
+.sw{font-feature-settings:"swsh" 1,"calt" 1}
+h1{font-size:54px;line-height:1.3;font-weight:normal;margin:24px 0 4px}
+h2{font-size:30px;font-weight:normal;margin:4px 0 12px;line-height:1.5}
+p{font-size:20px;line-height:1.75}
+.muted{color:var(--soft)}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:20px 22px 24px;box-shadow:0 14px 34px rgba(94,66,54,.08);margin-top:18px}
+.drop{display:block;border:2px dashed var(--ta);border-radius:26px;background:#fff8f4;padding:34px 20px;text-align:center;cursor:pointer;margin-top:20px}
+.drop b{display:block;font-size:28px;font-weight:normal;margin-bottom:6px}
+.btn{display:block;width:100%;border:0;border-radius:40px;background:var(--te);color:#fff;font:24px P,serif;padding:10px 20px 18px;margin-top:18px;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--co);border:2px solid var(--line)}
+ul.tips{padding:0 22px 0 0;margin-top:8px}ul.tips li{font-size:19px;line-height:1.7}
+#res{display:none}
+.imgbox{position:relative;border-radius:18px;overflow:hidden;background:#eee;margin-top:14px}
+.imgbox img{display:block;width:100%}
+.imgbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:17px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-left:6px}
+.total{display:flex;align-items:center;gap:18px}
+.total .n{font-family:Georgia,serif;font-size:60px;line-height:1;color:var(--te)}
+.row{padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.rh{display:flex;justify-content:space-between;align-items:baseline;font-size:26px}
+.rh .s{font-family:Georgia,serif;font-size:22px;direction:ltr}
+.bar{height:10px;border-radius:10px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:10px}
+.tag{display:inline-block;font-size:15px;border-radius:20px;padding:0 12px 4px;color:#fff;margin-right:8px;vertical-align:middle}
+.what{font-size:17px;color:var(--soft);line-height:1.6}
+.tip{font-size:18px;line-height:1.65;margin-top:6px;background:#fff8f4;border-radius:14px;padding:8px 14px 10px}
+#radar{width:100%;height:auto;display:block;margin:6px auto 0;max-width:420px}
+.note{font-size:16px;color:var(--soft);line-height:1.7;margin-top:14px}
+.foot{text-align:center;margin-top:28px;font-size:16px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><img src="logo.png" alt=""><span class="en">Bentalwarda Art Academy</span></div>
+ <h1 class="sw">ميزان الفن</h1>
+ <h2 class="muted">قراءة بصرية لقيم لوحتكِ التسعة من «قاموس الفن»</h2>
+
+ <div id="start">
+  <label class="drop" for="file"><b>ارفعي صورة لوحتكِ</b><span class="muted" style="font-size:18px">الصورة بتتحلل على جهازكِ وما بتتبعتش لأي حد</span></label>
+  <input id="file" type="file" accept="image/*" hidden>
+  <div class="card">
+   <p style="font-size:22px">علشان القراءة تطلع مظبوطة:</p>
+   <ul class="tips">
+    <li>صوّري اللوحة لوحدها، من غير برواز أو حيطة حواليها.</li>
+    <li>في ضوء النهار، ومن غير شمس مباشرة أو انعكاس.</li>
+    <li>والموبايل موازي للوحة، في مستوى نصها.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div id="res">
+  <div class="imgbox"><img id="pic" alt=""><canvas id="ov"></canvas></div>
+  <div class="legend"><span><i style="background:#B5655A"></i>البؤرة: أقوى نقطة بتشد العين</span><span><i style="background:#5E4236;border:2px solid #fff"></i>مركز الثقل البصري</span><span><i style="background:transparent;border:2px dashed #fff;outline:1px solid #8a6b5e"></i>خطوط التلت</span></div>
+
+  <div class="card">
+   <div class="total"><div class="n" id="tot">0</div><div><div style="font-size:26px">من ١٠ في المتوسط</div><div class="muted" style="font-size:18px" id="sum"></div></div></div>
+   <canvas id="radar" width="840" height="760"></canvas>
+  </div>
+
+  <div class="card" id="rows"></div>
+
+  <div class="card">
+   <p style="font-size:22px">ميزان الإبداع</p>
+   <p class="what" style="font-size:18px">في قاموس الفن، الإبداع هو التوازن بين التعبير والقيم الفنية. الأداة بتقرأ القيم من الصورة، لكن التعبير والإحساس في لوحتكِ إنتِ اللي بتقيّميهم. اسألي نفسكِ: اللوحة بتقول المعنى اللي في قلبي؟ والمتلقي هيحس بيه؟</p>
+  </div>
+
+  <button class="btn" id="save">احفظي النتيجة صورة</button>
+  <button class="btn ghost" id="again">قيّمي لوحة تانية</button>
+  <p class="note">الدرجات دي قياس رياضي تقريبي لألوان الصورة وإضاءتها وتوزيعها، والغرض منها التمرين وتدريب العين. هي مش حكم على قيمة لوحتكِ، وصورة واحدة ممكن تتقري بشكل مختلف حسب الإضاءة والتصوير. استخدميها علشان تقارني لوحاتكِ ببعض مع الوقت، وتعرفي تشتغلي على إيه.</p>
+ </div>
+
+ <div class="foot">أكاديمية بنت الوردة · <span class="en">bentalwardacademy.art</span></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const V=[
+ ['balance','الاتزان','بيقيس مركز الثقل البصري (الأماكن الغامقة والمشبعة والمليانة تفاصيل) وبعده عن نص اللوحة.','وزّعي الكتل الغامقة والألوان القوية على الناحيتين، أو وازني كتلة كبيرة بعنصر صغير قوي في الناحية التانية.'],
+ ['variety','التنوع','بيقيس عدد الألوان والدرجات المختلفة، وتنوع الملمس بين أجزاء اللوحة.','جربي درجات أكتر من نفس اللون، واختلاف في حجم المساحات والملمس، من غير ما تفقدي الفكرة الأساسية.'],
+ ['composition','التكوين','بيقيس مكان البؤرة بالنسبة لخطوط التلت، وإزاي العناصر موزعة على مساحة اللوحة.','قبل الرسم اعملي اسكتشات صغيرة في مربعات للتكوين، وجربي تحطي العنصر الأهم قريب من تقاطع خطوط التلت.'],
+ ['unity','الوحدة','بيقيس قد إيه الألوان الأساسية من عيلة واحدة، وقد إيه في ألوان قليلة مسيطرة بتربط اللوحة.','كرري لون أساسي واحد في كذا مكان، واختاري باليتة محدودة تربط العناصر ببعض.'],
+ ['focus','البؤرة','بيقيس قد إيه في منطقة واحدة واضحة بتشد العين أكتر من الباقي.','قوّي منطقة البؤرة بأعلى تباين أو أقوى لون أو تفاصيل أكتر، وهدّي اللي حواليها.'],
+ ['rhythm','الإيقاع','بيقيس تكرار الخطوط والأشكال والمسافات بشكل منتظم أو متدرج.','كرري عنصر أو شكل أو ضربة فرشاة بمسافات متقاربة، زي النغمة اللي بتتعاد في المزيكا.'],
+ ['movement','الحركة','بيقيس اتجاه الخطوط والحواف: قد إيه في اتجاه واضح وخطوط مايلة بتحرك العين جوه اللوحة.','استخدمي خطوط مايلة ومنحنيات بتقود العين من عنصر للتاني، ناحية البؤرة.'],
+ ['harmony','التناغم','بيقيس العلاقة بين الألوان الأساسية على دايرة الألوان: متجاورة، أو متكاملة، أو تلاتية.','اختاري ألوانكِ بعلاقة واضحة على دايرة الألوان، متجاورة أو متكاملة، وخلي التشبع متقارب.'],
+ ['contrast','التباين','بيقيس الفرق بين الفاتح والغامق، والفرق بين الألوان الدافية والباردة والمتكاملة.','زوّدي الفرق بين الفاتح والغامق في الأماكن المهمة، أو حطي لون جنب اللون المكمل ليه.']
+];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const sc=x=>Math.round(clamp(x)*100)/10; // 0..1 -> 0..10 (1 decimal)
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
+ if(mx!=mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx==r?(g-b)/d+(g<b?6:0):mx==g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+function toLab(r,g,b){const f=c=>{c/=255;return c>.04045?Math.pow((c+.055)/1.055,2.4):c/12.92};const R=f(r),G=f(g),B=f(b);
+ let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;
+ const h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=h(x);y=h(y);z=h(z);return[116*y-16,500*(x-y),200*(y-z)]}
+function blur(a,w,h,r){const o=new Float32Array(a.length),t=new Float32Array(a.length);
+ for(let y=0;y<h;y++){let s=0,c=0;for(let x=-r;x<w+r;x++){if(x+r<w){s+=a[y*w+x+r];c++}if(x-r-1>=0){s-=a[y*w+x-r-1];c--}if(x>=0&&x<w)t[y*w+x]=s/c}}
+ for(let x=0;x<w;x++){let s=0,c=0;for(let y=-r;y<h+r;y++){if(y+r<h){s+=t[(y+r)*w+x];c++}if(y-r-1>=0){s-=t[(y-r-1)*w+x];c--}if(y>=0&&y<h)o[y*w+x]=s/c}}return o}
+function kmeans(P,k,it=12){let C=[];for(let i=0;i<k;i++)C.push(P[Math.floor((i+.5)*P.length/k)].slice());const as=new Int32Array(P.length);
+ for(let n=0;n<it;n++){for(let i=0;i<P.length;i++){let b=0,bd=1e9;for(let j=0;j<k;j++){const d=(P[i][0]-C[j][0])**2+(P[i][1]-C[j][1])**2+(P[i][2]-C[j][2])**2;if(d<bd){bd=d;b=j}}as[i]=b}
+  const S=C.map(()=>[0,0,0,0]);for(let i=0;i<P.length;i++){const s=S[as[i]];s[0]+=P[i][0];s[1]+=P[i][1];s[2]+=P[i][2];s[3]++}
+  for(let j=0;j<k;j++)if(S[j][3])C[j]=[S[j][0]/S[j][3],S[j][1]/S[j][3],S[j][2]/S[j][3]]}
+ const cnt=new Array(k).fill(0);for(let i=0;i<P.length;i++)cnt[as[i]]++;return C.map((c,j)=>({c,w:cnt[j]/P.length})).sort((a,b)=>b.w-a.w)}
+function analyze(img){
+ const M=320,s=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));const w=Math.max(8,Math.round(img.naturalWidth*s)),h=Math.max(8,Math.round(img.naturalHeight*s));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h).data;const N=w*h;
+ const L=new Float32Array(N),S=new Float32Array(N),H=new Float32Array(N),LA=[];let mL=0,mA=0,mB=0;
+ for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];const hs=rgb2hsl(r,g,b);H[i]=hs[0];S[i]=hs[1]*(1-Math.abs(2*hs[2]-1));const lab=toLab(r,g,b);L[i]=lab[0];LA.push(lab);mL+=lab[0];mA+=lab[1];mB+=lab[2]}
+ mL/=N;mA/=N;mB/=N;
+ // gradients
+ const gx=new Float32Array(N),gy=new Float32Array(N),G=new Float32Array(N);let gmean=0;
+ for(let y=1;y<h-1;y++)for(let xx=1;xx<w-1;xx++){const i=y*w+xx;const a=L[i+1]-L[i-1],b=L[i+w]-L[i-w];gx[i]=a;gy[i]=b;G[i]=Math.hypot(a,b);gmean+=G[i]}gmean/=N;
+ // saliency (frequency-tuned)
+ const lb=LA.map(v=>v);const sal0=new Float32Array(N);for(let i=0;i<N;i++){sal0[i]=Math.hypot(LA[i][0]-mL,LA[i][1]-mA,LA[i][2]-mB)}
+ const sal=blur(sal0,w,h,Math.max(2,Math.round(Math.min(w,h)/40)));const salB=blur(sal0,w,h,Math.max(4,Math.round(Math.min(w,h)/12)));
+ let smax=0,sx=0,sy=0,smean=0;for(let i=0;i<N;i++){smean+=salB[i];if(salB[i]>smax){smax=salB[i];sx=i%w;sy=(i/w)|0}}smean/=N;
+ // visual weight & centroid
+ let W=0,cx=0,cy=0;for(let i=0;i<N;i++){const wt=Math.abs(L[i]-mL)/50+S[i]*1.2+G[i]/(gmean*4+1e-6)+.02;W+=wt;cx+=wt*(i%w);cy+=wt*((i/w)|0)}cx/=W;cy/=W;
+ const dx=(cx-w/2)/w,dy=(cy-h/2)/h;const dist=Math.hypot(dx,dy*0.8);
+ const balance=clamp(1-dist/0.22);
+ // contrast
+ const Ls=Array.from(L).sort((a,b)=>a-b);const p5=Ls[Math.floor(N*.05)],p95=Ls[Math.floor(N*.95)];let sd=0;for(let i=0;i<N;i++)sd+=(L[i]-mL)**2;sd=Math.sqrt(sd/N);
+ const cl=kmeans(LA.filter((_,i)=>i%3==0),8);
+ let ccon=0;for(let a=0;a<cl.length;a++)for(let b=a+1;b<cl.length;b++){if(cl[a].w<.04||cl[b].w<.04)continue;const da=Math.hypot(cl[a].c[1]-cl[b].c[1],cl[a].c[2]-cl[b].c[2]);ccon=Math.max(ccon,da)}
+ const contrast=clamp(.45*clamp((p95-p5)/75)+.3*clamp(sd/26)+.25*clamp(ccon/70));
+ // variety
+ const sig=cl.filter(q=>q.w>.03).length;let Hh=0;for(const q of cl)if(q.w>0)Hh-=q.w*Math.log(q.w);Hh/=Math.log(8);
+ const B=6;const bv=[];for(let by=0;by<B;by++)for(let bx=0;bx<B;bx++){let s=0,n=0;for(let y=Math.floor(by*h/B);y<Math.floor((by+1)*h/B);y++)for(let xx=Math.floor(bx*w/B);xx<Math.floor((bx+1)*w/B);xx++){s+=G[y*w+xx];n++}bv.push(s/n)}
+ const bm=bv.reduce((a,b)=>a+b)/bv.length;const bsd=Math.sqrt(bv.reduce((a,b)=>a+(b-bm)**2,0)/bv.length)/(bm+1e-6);
+ const variety=clamp(.45*Hh+.3*clamp((sig-2)/5)+.25*clamp(bsd/0.6));
+ // unity: dominance of top 3 clusters and hue family coherence (weighted circular variance of chromatic pixels)
+ let top3=cl.slice(0,3).reduce((a,q)=>a+q.w,0);let hx=0,hy=0,hw=0;for(let i=0;i<N;i+=2){if(S[i]<.12)continue;const a=H[i]*Math.PI/180;hx+=S[i]*Math.cos(a);hy+=S[i]*Math.sin(a);hw+=S[i]}
+ const Rh=hw>0?Math.hypot(hx,hy)/hw:1;const unity=clamp(.55*clamp((top3-.35)/.5)+.45*Rh);
+ // focus
+ const focus=clamp(((smax/(smean+1e-6))-1.0)/0.9);
+ // composition: focal near thirds/center + coverage of detail across grid
+ const fx=sx/w,fy=sy/h;const th=[1/3,2/3];let best=1;for(const a of th)for(const b of th)best=Math.min(best,Math.hypot(fx-a,fy-b));
+ const cdist=Math.hypot(fx-.5,fy-.5);const place=Math.max(clamp(1-best/.2),.75*clamp(1-cdist/.12));
+ const edge=Math.min(fx,1-fx,fy,1-fy);const edgePen=edge<.08?.5:1;
+ const cover=bv.filter(v=>v>bm*.35).length/bv.length;
+ const composition=clamp((.6*place+.4*clamp((cover-.4)/.5))*edgePen);
+ // rhythm: autocorrelation peaks of edge profiles
+ function period(arr){const n=arr.length,m=arr.reduce((a,b)=>a+b)/n;const z=arr.map(v=>v-m);const v0=z.reduce((a,b)=>a+b*b,0)+1e-6;let best=0;
+  for(let lag=Math.max(3,Math.round(n*.04));lag<n/2;lag++){let s=0;for(let i=0;i+lag<n;i++)s+=z[i]*z[i+lag];s/=v0;
+   if(s>best){best=s}}return best}
+ const colP=new Float32Array(w),rowP=new Float32Array(h);for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){colP[xx]+=G[y*w+xx];rowP[y]+=G[y*w+xx]}
+ // detail-level repetition: high-pass profiles
+ const hp=a=>{const b=blur(a,a.length,1,Math.max(3,Math.round(a.length/15)));return Array.from(a).map((v,i)=>v-b[i])};
+ const rr=Math.max(period(hp(colP)),period(hp(rowP)));
+ const rhythm=clamp((rr-.02)/.25);
+ // movement: orientation coherence + diagonal share
+ let jxx=0,jyy=0,jxy=0,diag=0,tot=0;for(let i=0;i<N;i++){const a=gx[i],b=gy[i],m=G[i];if(m<gmean)continue;jxx+=a*a;jyy+=b*b;jxy+=a*b;const ang=Math.abs(Math.atan2(b,a)*180/Math.PI)%90;if(ang>20&&ang<70)diag+=m;tot+=m}
+ const coh=Math.sqrt((jxx-jyy)**2+4*jxy*jxy)/(jxx+jyy+1e-6);const ds=tot?diag/tot:0;
+ const movement=clamp(.4*clamp(coh/.2)+.6*clamp((ds-.15)/.45));
+ // harmony: hue relations among chromatic dominant clusters
+ const hues=[];for(const q of cl){if(q.w<.05)continue;const C=Math.hypot(q.c[1],q.c[2]);if(C<12)continue;hues.push({h:(Math.atan2(q.c[2],q.c[1])*180/Math.PI+360)%360,w:q.w})}
+ let harm;if(hues.length<2){harm=.75}else{let sum=0,ww=0;const T=[0,30,120,180];for(let a=0;a<hues.length;a++)for(let b=a+1;b<hues.length;b++){let dd=Math.abs(hues[a].h-hues[b].h);dd=Math.min(dd,360-dd);let e=Math.min(...T.map(t=>Math.abs(dd-t)));const q=hues[a].w*hues[b].w;sum+=q*clamp(1-e/40);ww+=q}harm=ww?sum/ww:.7}
+ let ssd=0,sm=0,sn=0;for(let i=0;i<N;i+=3){if(S[i]<.08)continue;sm+=S[i];sn++}sm=sn?sm/sn:0;for(let i=0;i<N;i+=3){if(S[i]<.08)continue;ssd+=(S[i]-sm)**2}ssd=sn?Math.sqrt(ssd/sn):0;
+ const harmony=clamp(.75*harm+.25*clamp(1-ssd/.35));
+ const ct=clamp(sd/10)*clamp(gmean/3);return{w,h,cx:cx/w,cy:cy/h,fx,fy,v:{balance:balance*ct,variety,composition:composition*ct,unity:unity*ct,focus,rhythm,movement,harmony:harmony*ct,contrast}}}
+function level(s){return s>=7?['محققة','#7a8f5a']:s>=4?['محققة جزئيًا','#CF9F7D']:['محتاجة شغل','#B5655A']}
+const AR=n=>String(n);const AI=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let last=null;
+function show(R,img){
+ last=R;$('start').style.display='none';$('res').style.display='block';
+ const ov=$('ov');const pic=$('pic');ov.width=pic.naturalWidth>1200?1200:pic.naturalWidth;ov.height=Math.round(ov.width*pic.naturalHeight/pic.naturalWidth);
+ const g=ov.getContext('2d');const W=ov.width,H=ov.height;g.clearRect(0,0,W,H);g.setLineDash([W/60,W/60]);g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=Math.max(2,W/400);
+ for(const t of[1/3,2/3]){g.beginPath();g.moveTo(W*t,0);g.lineTo(W*t,H);g.stroke();g.beginPath();g.moveTo(0,H*t);g.lineTo(W,H*t);g.stroke()}g.setLineDash([]);
+ const r=Math.max(10,W/40);g.lineWidth=Math.max(3,W/250);g.strokeStyle='#fff';g.fillStyle='rgba(181,101,90,.85)';g.beginPath();g.arc(R.fx*W,R.fy*H,r*1.3,0,7);g.fill();g.stroke();
+ g.fillStyle='#5E4236';g.beginPath();g.arc(R.cx*W,R.cy*H,r,0,7);g.fill();g.stroke();
+ const S=V.map(v=>sc(R.v[v[0]]));const avg=Math.round(S.reduce((a,b)=>a+b)/S.length*10)/10;$('tot').textContent=AR(avg);
+ const ok=S.filter(s=>s>=7).length,mid=S.filter(s=>s>=4&&s<7).length;$('sum').textContent=`محققة: ${AI(ok)} · محققة جزئيًا: ${AI(mid)} · محتاجة شغل: ${AI(9-ok-mid)}`;
+ $('rows').innerHTML=V.map((v,i)=>{const s=S[i],[t,c]=level(s);return `<div class="row"><div class="rh"><span>${v[1]}<span class="tag" style="background:${c}">${t}</span></span><span class="s">${AR(s)} / 10</span></div><div class="bar"><i style="width:${s*10}%;background:${c}"></i></div><div class="what">${v[2]}</div>${s<7?`<div class="tip">${v[3]}</div>`:''}</div>`}).join('');
+ radar($('radar'),S);
+}
+function radar(cv,S){const g=cv.getContext('2d');const W=cv.width,H=cv.height,cx=W/2,cy=H/2+10,R=Math.min(W,H)*.33;g.clearRect(0,0,W,H);const n=S.length;
+ const P=(i,r)=>{const a=-Math.PI/2-i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ g.strokeStyle='#E8D3C9';g.lineWidth=2;for(let k=1;k<=5;k++){g.beginPath();for(let i=0;i<=n;i++){const p=P(i%n,R*k/5);i?g.lineTo(...p):g.moveTo(...p)}g.stroke()}
+ for(let i=0;i<n;i++){g.beginPath();g.moveTo(cx,cy);g.lineTo(...P(i,R));g.stroke()}
+ g.beginPath();for(let i=0;i<=n;i++){const p=P(i%n,R*S[i%n]/10);i?g.lineTo(...p):g.moveTo(...p)}g.fillStyle='rgba(181,101,90,.28)';g.fill();g.strokeStyle='#B5655A';g.lineWidth=5;g.stroke();
+ g.fillStyle='#5E4236';g.font='40px P, serif';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
+ for(let i=0;i<n;i++){const p=P(i,R+70);g.fillText(V[i][1],p[0],p[1])}}
+function load(f){if(!f)return;const u=URL.createObjectURL(f);const pic=$('pic');pic.onload=()=>{const R=analyze(pic);show(R,pic);window.scrollTo({top:0,behavior:'smooth'})};pic.src=u}
+$('file').onchange=e=>load(e.target.files[0]);
+$('again').onclick=()=>{$('res').style.display='none';$('start').style.display='block';$('file').value='';window.scrollTo({top:0})};
+$('save').onclick=()=>{const pic=$('pic');const W=1080,H=1920;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ g.fillStyle='#FBF3EE';g.fillRect(0,0,W,H);g.fillStyle='#5E4236';g.textAlign='center';g.direction='rtl';g.font='96px P, serif';g.fillText('ميزان الفن',W/2,150);
+ const iw=760,ih=Math.min(620,iw*pic.naturalHeight/pic.naturalWidth),iw2=ih*pic.naturalWidth/pic.naturalHeight;g.drawImage(pic,(W-iw2)/2,220,iw2,ih);
+ const rc=document.createElement('canvas');rc.width=840;rc.height=760;radar(rc,V.map(v=>sc(last.v[v[0]])));g.drawImage(rc,(W-760)/2,ih+250,760,688);
+ g.font='64px P, serif';g.fillStyle='#B5655A';g.font='64px Georgia, serif';g.direction='ltr';g.fillText($('tot').textContent+' / 10',W/2,ih+1010);g.direction='rtl';g.font='40px P, Georgia, serif';g.fillStyle='#8a6b5e';g.fillText($('sum').textContent,W/2,ih+1080);
+ g.font='34px Georgia, serif';g.fillText('Bentalwarda Art Academy',W/2,H-70);
+ const a=document.createElement('a');a.download='ميزان الفن.png';a.href=c.toDataURL('image/png');a.click()};
+</script>
+</body>
+</html>

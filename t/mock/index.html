@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebra mock exam</title>
+<meta name="claude:search" content="A mock Algebra 1 exam in four parts with drawn graphs, mapping diagrams and tables inside the questions. Wrong answers show the solving steps and let the student try again; a timer runs and the end shows a score per part. White layout with a red header.">
+<style>
+html,body{background:#ffffff;color:#17171c}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none}
+header{background:#c8102e;color:#fff;padding:24px 16px 26px}
+.w{max-width:880px;margin:0 auto}
+h1{font-size:36px;line-height:1.08;margin:0 0 6px}
+header p{margin:0}
+.ar{direction:rtl;text-align:right}
+main{max-width:880px;margin:0 auto;padding:18px 16px 60px}
+.meta{overflow:hidden;color:#62626e;font-size:14px}.meta b{float:right;font-weight:600;color:#17171c}
+.bar{height:8px;background:#e6e6ec;border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:#c8102e}
+.q{background:#f5f5f8;border-radius:18px;padding:20px;margin-top:12px}
+.part{color:#c8102e;font-weight:700;font-size:14px}
+.stem{font-size:21px;font-weight:600;margin:6px 0 12px}
+.fig{background:#fff;border-radius:12px;padding:10px;margin:0 0 14px;text-align:center;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
+table.t{border-collapse:collapse;margin:0 auto;font-size:16px}
+table.t td,table.t th{border:1px solid #c9c9d2;padding:6px 12px;text-align:center}
+table.t th{background:#17171c;color:#fff}
+.opts{overflow:hidden}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #dcdce3;border-radius:12px;padding:13px 15px;margin-bottom:10px;min-height:52px;font-size:17px}
+.opts.g .opt{width:48%;float:left;margin-right:2%;text-align:center;padding:8px}
+.opt svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.opt .lb{font-weight:700;color:#62626e;font-size:14px}
+.opt.ok{border-color:#137a3f;background:#e6f6ec}
+.opt.bad{border-color:#b3122b;background:#fdebee;color:#8a8a94;text-decoration:line-through}
+.opt.bad svg{opacity:.35}
+.box{clear:both;margin-top:6px;padding:14px 16px;border-radius:12px;background:#fff;border-left:5px solid #e0a100}
+.box.ok{border-left-color:#137a3f}
+.box h3{margin:0 0 6px;font-size:17px}
+.box ol{margin:0;padding-left:22px}.box li{margin:4px 0}
+.box .sol{margin-top:8px;color:#33333b}
+.nav{margin-top:16px}
+.btn{background:#c8102e;color:#fff;border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:600;margin:0 8px 8px 0}
+.btn.g{background:#fff;color:#17171c;border:2px solid #dcdce3}
+.intro{background:#f5f5f8;border-radius:18px;padding:22px}
+.intro li{margin:6px 0}
+.res{text-align:center;padding:24px 6px}
+.big{font-size:84px;font-weight:700;color:#c8102e;line-height:1}
+.row{text-align:left;margin:10px 0;font-size:15px}.row b{float:right}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Algebra mock exam</h1>
+<p>Modules 1–3 · 32 questions · 4 parts</p>
+<p class="ar">امتحان تجريبي كامل. لو إجابتك غلط، هتظهر لك خطوات الحل وتجربي تاني.</p>
+</div></header>
+<main><div id="app"></div></main>
+<script>
+window.onerror=function(m,u,l){var a=document.getElementById('app');if(a)a.innerHTML='<p style="color:#c8102e">Error: '+m+' (line '+l+')</p>';};
+</script>
+<script>
+(function(){
+/* ---------- drawing helpers ---------- */
+function G(o){
+  var x0=o.x0!==undefined?o.x0:-8,x1=o.x1!==undefined?o.x1:8,y0=o.y0!==undefined?o.y0:-8,y1=o.y1!==undefined?o.y1:8;
+  var W=o.w||240,H=Math.round(W*(y1-y0)/(x1-x0)),pad=18;
+  var sx=function(x){return pad+(x-x0)/(x1-x0)*(W-2*pad)},sy=function(y){return pad+(y1-y)/(y1-y0)*(H-2*pad)};
+  var st=o.step||1,s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="10">';
+  for(var x=x0;x<=x1+1e-9;x+=st)s+='<line x1="'+sx(x)+'" y1="'+sy(y0)+'" x2="'+sx(x)+'" y2="'+sy(y1)+'" stroke="#e2e2e8"/>';
+  for(var y=y0;y<=y1+1e-9;y+=st)s+='<line x1="'+sx(x0)+'" y1="'+sy(y)+'" x2="'+sx(x1)+'" y2="'+sy(y)+'" stroke="#e2e2e8"/>';
+  s+='<line x1="'+sx(x0)+'" y1="'+sy(0)+'" x2="'+sx(x1)+'" y2="'+sy(0)+'" stroke="#333" stroke-width="1.5"/>';
+  s+='<line x1="'+sx(0)+'" y1="'+sy(y0)+'" x2="'+sx(0)+'" y2="'+sy(y1)+'" stroke="#333" stroke-width="1.5"/>';
+  s+='<text x="'+(sx(x1)-8)+'" y="'+(sy(0)-4)+'">'+(o.xl||'x')+'</text><text x="'+(sx(0)+4)+'" y="'+(sy(y1)+10)+'">'+(o.yl||'y')+'</text>';
+  if(o.ticks){for(var i=0;i<o.ticks.length;i++){var t=o.ticks[i];if(t[0]==='x')s+='<text x="'+(sx(t[1])-4)+'" y="'+(sy(0)+12)+'">'+t[1]+'</text>';else s+='<text x="'+(sx(0)-16)+'" y="'+(sy(t[1])+4)+'">'+t[1]+'</text>';}}
+  var c=o.color||'#c8102e';
+  if(o.f){for(var fi=0;fi<o.f.length;fi++){var f=o.f[fi],a=f.a!==undefined?f.a:x0,b=f.b!==undefined?f.b:x1,pts=[];
+    for(var k=0;k<=120;k++){var xx=a+(b-a)*k/120,yy=f.fn(xx);if(yy>=y0-0.01&&yy<=y1+0.01)pts.push(sx(xx).toFixed(1)+','+sy(yy).toFixed(1));}
+    s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.6"/>';}}
+  if(o.seg){for(var j=0;j<o.seg.length;j++){var g=o.seg[j];s+='<line x1="'+sx(g[0])+'" y1="'+sy(g[1])+'" x2="'+sx(g[2])+'" y2="'+sy(g[3])+'" stroke="'+c+'" stroke-width="2.6"/>';}}
+  if(o.pts){for(var p=0;p<o.pts.length;p++)s+='<circle cx="'+sx(o.pts[p][0])+'" cy="'+sy(o.pts[p][1])+'" r="4.5" fill="'+c+'"/>';}
+  if(o.mark){for(var m=0;m<o.mark.length;m++)s+='<circle cx="'+sx(o.mark[m][0])+'" cy="'+sy(o.mark[m][1])+'" r="4" fill="#fff" stroke="#17171c" stroke-width="2"/>';}
+  return s+'</svg>';
+}
+function M(dom,rng,pairs){
+  var h=Math.max(dom.length,rng.length)*34+40,s='<svg viewBox="0 0 260 '+h+'" width="260" height="'+h+'" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="15">';
+  s+='<text x="38" y="16" text-anchor="middle" font-size="12">Domain</text><text x="222" y="16" text-anchor="middle" font-size="12">Range</text>';
+  s+='<rect x="14" y="24" width="48" height="'+(h-32)+'" rx="22" fill="#f1f1f5" stroke="#999"/><rect x="198" y="24" width="48" height="'+(h-32)+'" rx="22" fill="#f1f1f5" stroke="#999"/>';
+  var yd=function(i,n){return 24+(h-32)*(i+.5)/n};
+  for(var i=0;i<dom.length;i++)s+='<text x="38" y="'+(yd(i,dom.length)+5)+'" text-anchor="middle">'+dom[i]+'</text>';
+  for(var j=0;j<rng.length;j++)s+='<text x="222" y="'+(yd(j,rng.length)+5)+'" text-anchor="middle">'+rng[j]+'</text>';
+  s+='<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#c8102e"/></marker></defs>';
+  for(var k=0;k<pairs.length;k++){var a=dom.indexOf(pairs[k][0]),b=rng.indexOf(pairs[k][1]);s+='<line x1="58" y1="'+yd(a,dom.length)+'" x2="200" y2="'+yd(b,rng.length)+'" stroke="#c8102e" stroke-width="2" marker-end="url(#ar)"/>';}
+  return s+'</svg>';
+}
+function T(head,rows){var s='<table class="t"><tr>';for(var i=0;i<head.length;i++)s+='<th>'+head[i]+'</th>';s+='</tr>';for(var r=0;r<rows.length;r++){s+='<tr>';for(var c=0;c<rows[r].length;c++)s+='<td>'+rows[r][c]+'</td>';s+='</tr>';}return s+'</table>';}
+function TH(l1,a,l2,b){var s='<table class="t"><tr><th>'+l1+'</th>';for(var i=0;i<a.length;i++)s+='<td>'+a[i]+'</td>';s+='</tr><tr><th>'+l2+'</th>';for(var j=0;j<b.length;j++)s+='<td>'+b[j]+'</td>';return s+'</tr></table>';}
+function L(m,b){return {fn:function(x){return m*x+b}};}
+var sm={w:150};
+
+/* ---------- questions: [part, stem, figure, options (first = correct), steps, solution, grid] ---------- */
+var P1='Part A · Expressions & properties',P2='Part B · Equations',P3='Part C · Relations & functions',P4='Part D · Graphs & intercepts';
+var Q=[
+[P1,'Evaluate: 2(3 + 5)² ÷ 4 − 6','',['26','122','58','10'],['Brackets first: 3 + 5.','Exponent: square that result.','Multiply by 2, then divide by 4.','Subtract 6 last.'],'8² = 64 → 2·64 = 128 → 128 ÷ 4 = 32 → 32 − 6 = 26.'],
+[P1,'Write an algebraic expression: “nine times the difference of a squared and one”','',['9(a² − 1)','9a² − 1','(9a)² − 1','9 − a² + 1'],['“The difference of a squared and one” is a² − 1.','“Nine times” the whole difference needs brackets.'],'9(a² − 1).'],
+[P1,'Name the property: b + 3 = b + 3','',['Reflexive','Symmetric','Transitive','Additive identity'],['Both sides are exactly the same.','Which property says a = a?'],'A quantity equals itself: reflexive property.'],
+[P1,'Use the distributive property to evaluate: 5(4 + 1/5)','',['21','20.2','4.2','25'],['Multiply 5 by each term: 5·4 and 5·(1/5).','5·(1/5) = 1.','Add the two products.'],'20 + 1 = 21.'],
+[P1,'Simplify: 3(2x − 4) + 5x','',['11x − 12','11x − 4','6x − 7','11x + 12'],['Distribute the 3: 3·2x and 3·(−4).','Combine like terms: 6x + 5x.'],'6x − 12 + 5x = 11x − 12.'],
+[P1,'Evaluate: |2(−3) − 3(4)| + 5(−1)','',['13','23','−23','−13'],['Inside the bars: 2(−3) = −6 and 3(4) = 12.','−6 − 12 = ? Then take the absolute value.','Add 5(−1).'],'|−18| = 18 → 18 − 5 = 13.'],
+[P2,'Solve: −16 + t = −45','',['t = −29','t = −61','t = 29','t = 61'],['Undo “−16”: add 16 to both sides.','−45 + 16 = ?'],'t = −29.'],
+[P2,'Solve: (t − 10) / 16 = 4','',['t = 74','t = 54','t = 64','t = 14'],['Undo the division: multiply both sides by 16.','Then add 10.'],'t − 10 = 64 → t = 74.'],
+[P2,'Solve: 4(x − 2) = 2x + 10','',['x = 9','x = 6','x = 4','x = 1'],['Distribute: 4x − 8.','Subtract 2x from both sides.','Add 8, then divide by 2.'],'4x − 8 = 2x + 10 → 2x = 18 → x = 9.'],
+[P2,'Which equation has NO solution?','',['2x + 5 = 2x − 1','3x = 3x','2x + 1 = x + 1','x − 4 = 4'],['Try subtracting the x-terms from both sides in each equation.','If you get a false statement like 5 = −1, there is no solution.','If you get a true statement like 0 = 0, it is an identity.'],'2x + 5 = 2x − 1 gives 5 = −1, which is false.'],
+[P2,'Solve: |x − 1| = 4','',['x = 5 or x = −3','x = 5 only','x = −5 or x = 3','x = 3 or x = 5'],['Write two equations: x − 1 = 4 and x − 1 = −4.','Add 1 in each.'],'x = 5 or x = −3.'],
+[P2,'Solve: |2y − 6| + 3 = 1','',['No solution (∅)','y = 2','y = 2 or y = 4','y = −2'],['First get the absolute value alone: subtract 3.','Look at the number you get. Can an absolute value equal it?'],'|2y − 6| = −2 is impossible, so there is no solution.'],
+[P2,'Solve the proportion: (x + 4) / 6 = 5 / 3','',['x = 6','x = 10','x = 14','x = 2'],['Cross-multiply: 3(x + 4) = 6·5.','Divide both sides by 3.','Subtract 4.'],'3(x + 4) = 30 → x + 4 = 10 → x = 6.'],
+[P2,'Solve A = ½bh for h','',['h = 2A / b','h = A / 2b','h = 2Ab','h = A − ½b'],['Multiply both sides by 2 to remove the ½.','Then divide both sides by b.'],'2A = bh → h = 2A / b.'],
+[P2,'A phone plan costs $20 plus $0.15 per text. The bill was $29. How many texts?','',['60','193','45','9'],['Write the equation: 20 + 0.15t = 29.','Subtract 20 from both sides.','Divide by 0.15.'],'0.15t = 9 → t = 60 texts.'],
+[P3,'Is this relation a function?',M([-2,1,3],[-2,0,1,4],[[-2,4],[1,0],[3,-2],[3,1]]),['No — 3 is paired with two range values','Yes — every arrow points to one number','No — the range has more numbers','Yes — there are no repeated y-values'],['Look at each number in the domain.','Count its arrows. A function allows only ONE arrow from each domain value.'],'3 → −2 and 3 → 1, so it is not a function.'],
+[P3,'What is the range of the relation in the mapping?',M([-4,-2,0,4],[-4,0,3,4],[[0,4],[-4,-4],[-2,3],[4,0]]),['{−4, 0, 3, 4}','{−4, −2, 0, 4}','{0, 3, 4}','{−4, 4}'],['The range is the right-hand oval (the outputs).','List every value there once.'],'Range = {−4, 0, 3, 4}.'],
+[P3,'Is the relation in the table a function?',T(['x','y'],[[4,-5],[-1,-10],[0,-9],[1,-7],[9,1]]),['Yes — no x-value repeats','No — some y-values are negative','No — it is not in order','Yes — every y is different'],['Look only at the x column.','Does any x appear more than once?'],'All x-values are different, so it is a function.'],
+[P3,'Is the graph a function?',G({w:220,f:[{fn:function(y){return 0}}],seg:[],pts:[],mark:[]}).replace('<polyline','<polyline style="display:none"')+'',['No — it fails the vertical line test','Yes — it passes the vertical line test','Yes — it is a curve','No — it does not touch the origin'],['Imagine a vertical line moving across the graph.','If it touches the graph at two points anywhere, it is not a function.'],'A sideways parabola is hit twice by a vertical line, so it is not a function.','side'],
+[P3,'If f(x) = 2x² − 3x, find f(−2).','',['14','2','−2','−14'],['Replace every x with (−2), in brackets.','(−2)² = 4, so 2·4 = 8.','−3·(−2) = +6. Add.'],'8 + 6 = 14.'],
+[P3,'The graph shows the distance of an airplane from the ground during a flight. Which description is correct?',G({w:260,x0:0,x1:10,y0:0,y1:6,xl:'Hours',yl:'Distance',seg:[[0,0,2,5],[2,5,7,5],[7,5,9,0]]}),['It rises, stays at a constant height, then descends to the ground','It rises the whole time','It goes down, then up','It stays at the same height the whole flight'],['Read the graph from left to right in three pieces.','Going up = rising, flat = constant, going down = descending.'],'Up, flat, then down: the plane climbs, cruises at a constant height, then lands.'],
+[P3,'In the airplane graph, which variable is independent?','',['Time (hours)','Distance from the ground','Both','Neither'],['The independent variable is on the x-axis.','Which one does not depend on the other?'],'Time is independent; the distance depends on the time.'],
+[P4,'Is the function discrete, continuous, or neither?',G({w:220,pts:[[-6,3],[-3,-2],[-1,1],[2,4],[4,-3],[6,2]]}),['Discrete','Continuous','Neither'],['Are the points joined by a line?','Separate points only = discrete.'],'Only separate points: discrete.'],
+[P4,'Is the function discrete, continuous, or neither?',G({w:220,seg:[[-8,-5,-3,-1],[-3,2,3,2],[3,2,8,6]],mark:[]}),['Neither','Continuous','Discrete'],['Is it one unbroken line?','Are there any separate points only?','If it has connected pieces but also a jump, it is neither.'],'It has continuous pieces with a break at x = −3, so it is neither.'],
+[P4,'Is the function in the table linear or nonlinear?',T(['x','y'],[[5,35],[6,41],[7,47],[8,53],[9,59]]),['Linear','Nonlinear'],['Find the change in y each time x goes up by 1.','Is the change the same every time?'],'y goes up by 6 each time: linear.'],
+[P4,'Tamika’s running distance each day. Linear or nonlinear?',TH('Day',[1,2,3,4,5],'Distance',[2,2.25,2.75,3.5,4]),['Nonlinear','Linear'],['Find the change each day: 2 → 2.25 → 2.75 …','Is the change the same every day?'],'The changes are 0.25, 0.5, 0.75, 0.5: not constant, so nonlinear.'],
+[P4,'Find the x- and y-intercepts of the graph.',G({w:220,f:[L(2,4)],ticks:[['x',-2],['y',4]]}),['x-intercept (−2, 0), y-intercept (0, 4)','x-intercept (4, 0), y-intercept (0, −2)','x-intercept (2, 0), y-intercept (0, 4)','x-intercept (0, 4), y-intercept (−2, 0)'],['The x-intercept is where the line crosses the x-axis (y = 0).','The y-intercept is where it crosses the y-axis (x = 0).','Write each as a point (x, y).'],'Crosses the x-axis at −2 and the y-axis at 4.'],
+[P4,'Where is the function negative?',G({w:220,f:[{fn:function(x){return x*x-2*x-3}}],ticks:[['x',-1],['x',3]]}),['−1 < x < 3','x < −1 or x > 3','x > 3','x < −4'],['Negative means the graph is BELOW the x-axis.','Find where the graph crosses the x-axis: −1 and 3.','Is the curve above or below between them?'],'The curve is below the x-axis between −1 and 3.'],
+[P4,'Which graph shows y = 2x − 6?','',[G({w:150,f:[L(2,-6)]}),G({w:150,f:[L(-2,-6)]}),G({w:150,f:[L(2,6)]}),G({w:150,f:[L(1,-6)]})],['The y-intercept is −6: the line crosses the y-axis below 0.','The slope is 2 (positive): the line goes UP from left to right.','Check the x-intercept: 2x − 6 = 0 → x = 3.'],'Crosses the y-axis at −6, goes up, crosses the x-axis at 3.','grid'],
+[P4,'Solve 3x + 1 = −5 by graphing. The graph shows f(x) = 3x + 6. What is the solution?',G({w:220,f:[L(3,6)],ticks:[['x',-2],['y',6]]}),['x = −2','x = 6','x = 2','x = −6'],['Moving −5 to the left gives 3x + 6 = 0, so f(x) = 3x + 6.','The solution is where the graph crosses the x-axis (the zero).'],'The line crosses the x-axis at −2, so x = −2.'],
+[P4,'The graph shows the height of a football after it is thrown. What does the y-intercept mean?',G({w:260,x0:0,x1:10,y0:0,y1:10,xl:'Time (s)',yl:'Height (ft)',f:[{a:0,b:5,fn:function(x){return -x*x+3.8*x+6}}],ticks:[['y',6],['x',5]]}),['The ball was 6 feet high when it was thrown (time 0)','The ball hits the ground after 6 seconds','The highest point is 6 feet','The ball was in the air for 5 seconds'],['The y-intercept is the point where time = 0.','Read the height at the very start.'],'At time 0 the height is 6 ft: the ball was thrown from 6 feet.'],
+[P4,'Javier borrowed $1950 and repays $325 each month. The x-intercept is (6, 0). What does it mean?',TH('Months',[0,2,5,6],'Balance ($)',[1950,1300,325,0]),['After 6 months he has repaid the whole amount','He borrowed $6','He pays $6 each month','After 6 months he owes $1950'],['The x-intercept is where y (the balance) = 0.','A balance of 0 means there is nothing left to pay.'],'Balance 0 after 6 months: the loan is fully repaid.']
+];
+/* sideways parabola graph for the vertical-line question */
+(function(){var i;for(i=0;i<Q.length;i++){if(Q[i][6]==='side'){var up=G({w:220,f:[{a:0,b:8,fn:function(x){return Math.sqrt(x*2)}}]}),dn=G({w:220,f:[{a:0,b:8,fn:function(x){return -Math.sqrt(x*2)}}]});
+  var a=up.match(/<polyline[^>]*>/)[0],b=dn.match(/<polyline[^>]*>/)[0];Q[i][2]=up.replace('</svg>',b+'</svg>');}}})();
+
+var st={i:0,order:[],started:false,done:false,t0:0};
+function el(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function range(n){var r=[];for(var i=0;i<n;i++)r.push(i);return r;}
+function begin(ids){st.order=[];for(var i=0;i<ids.length;i++)st.order.push({k:ids[i],o:shuffle(range(Q[ids[i]][3].length)),tried:[],ok:false,first:null});st.i=0;st.done=false;st.started=true;st.t0=new Date().getTime();render();window.scrollTo(0,0);}
+function steps(a){var h='<ol>';for(var i=0;i<a.length;i++)h+='<li>'+a[i]+'</li>';return h+'</ol>';}
+function clock(){var s=Math.floor((new Date().getTime()-st.t0)/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+function intro(){
+  el('app').innerHTML='<section class="intro"><h2 style="margin-top:0">Before you start</h2><ul>'+
+  '<li>32 questions in 4 parts, like a real unit test.</li><li>Choose one answer for each question.</li>'+
+  '<li>If your answer is wrong, you will see the steps to solve it. Follow them and try again.</li>'+
+  '<li>Your score counts only answers that are right on the first try.</li><li>Aim to finish in 45 minutes. A timer runs at the top.</li></ul>'+
+  '<p class="ar">٣٢ سؤال في ٤ أجزاء زي الامتحان الحقيقي. حاولي تخلّصي في ٤٥ دقيقة.</p>'+
+  '<button class="btn" id="go">Start the exam</button></section>';
+}
+function render(){
+  if(!st.started)return intro();
+  if(st.done)return result();
+  var it=st.order[st.i],q=Q[it.k],n=st.order.length,fr=0,an=0;
+  for(var j=0;j<n;j++){if(st.order[j].first!==null){an++;if(st.order[j].first)fr++;}}
+  var grid=q[6]==='grid';
+  var h='<div class="meta">Question '+(st.i+1)+' of '+n+' · ⏱ <span id="clk">'+clock()+'</span><b>First-try correct: '+fr+' / '+an+'</b></div>';
+  h+='<div class="bar"><i style="width:'+((st.i+1)/n*100)+'%"></i></div><section class="q"><div class="part">'+q[0]+'</div><div class="stem">'+q[1]+'</div>';
+  if(q[2])h+='<div class="fig">'+q[2]+'</div>';
+  h+='<div class="opts'+(grid?' g':'')+'">';
+  var L='ABCD';
+  for(var m=0;m<it.o.length;m++){var jj=it.o[m],cls='',dis='';
+    if(it.ok&&jj===0)cls=' ok';
+    if(it.tried.indexOf(jj)>=0){cls=' bad';dis=' disabled';}
+    if(it.ok)dis=' disabled';
+    h+='<button class="opt'+cls+'" data-j="'+jj+'"'+dis+'>'+(grid?'<span class="lb">'+L.charAt(m)+'</span>':'')+q[3][jj]+'</button>';}
+  h+='</div>';
+  if(it.ok)h+='<div class="box ok"><h3>Correct! 🎉 ممتاز</h3>'+steps(q[4])+'<div class="sol"><b>Solution:</b> '+q[5]+'</div></div>';
+  else if(it.tried.length)h+='<div class="box"><h3>Not yet — here is how to solve it · دي طريقة الحل:</h3>'+steps(q[4])+'<div class="sol">Follow the steps, then choose again.</div></div>';
+  h+='</section><div class="nav">';
+  if(st.i>0)h+='<button class="btn g" id="prev">← Back</button>';
+  if(it.ok)h+='<button class="btn" id="next">'+(st.i<n-1?'Next →':'Finish the exam')+'</button>';
+  else h+='<button class="btn g" id="skip">Skip</button>';
+  el('app').innerHTML=h+'</div>';
+}
+function result(){
+  var n=st.order.length,r=0,by={},time=clock();
+  for(var i=0;i<n;i++){var it=st.order[i],t=Q[it.k][0];if(!by[t])by[t]=[0,0];by[t][1]++;if(it.first){r++;by[t][0]++;}}
+  var p=Math.round(r/n*100);
+  var h='<section class="res"><div class="big">'+p+'%</div><p>'+r+' right on the first try, out of '+n+' · time '+time+'<br>'+(p>=85?'Excellent — you are ready for the exam!':p>=65?'Good work — review the parts in red.':'Keep practising — focus on the parts in red.')+'</p>';
+  for(var t2 in by){var a=by[t2],ok=a[0]/a[1]>=0.75;h+='<div class="row">'+t2+'<b>'+a[0]+'/'+a[1]+'</b><div class="bar"><i style="width:'+(a[0]/a[1]*100)+'%;background:'+(ok?'#137a3f':'#c8102e')+'"></i></div></div>';}
+  var anyWrong=false;for(var z=0;z<n;z++)if(!st.order[z].first)anyWrong=true;
+  h+='<div class="nav">'+(anyWrong?'<button class="btn" id="retry">Retry my mistakes</button>':'')+'<button class="btn g" id="again">Take the exam again</button></div></section>';
+  el('app').innerHTML=h;
+}
+setInterval(function(){var c=el('clk');if(c)c.innerHTML=clock();},1000);
+document.addEventListener('click',function(e){
+  var b=e.target;while(b&&b.tagName!=='BUTTON')b=b.parentNode;if(!b||b.disabled)return;
+  if(b.id==='go'){begin(range(Q.length));return;}
+  var j=b.getAttribute('data-j'),it=st.order[st.i];
+  if(j!==null&&it&&!it.ok){j=+j;if(j===0){it.ok=true;if(it.first===null)it.first=true;}else{it.tried.push(j);if(it.first===null)it.first=false;}render();return;}
+  if(b.id==='next'||b.id==='skip'){if(b.id==='skip'&&it.first===null)it.first=false;if(st.i<st.order.length-1)st.i++;else st.done=true;render();window.scrollTo(0,0);}
+  if(b.id==='prev'){st.i--;render();}
+  if(b.id==='again')begin(range(Q.length));
+  if(b.id==='retry'){var w=[];for(var i=0;i<st.order.length;i++)if(!st.order[i].first)w.push(st.order[i].k);begin(w);}
+});
+render();
+})();
+</script>
+</body>
+</html>

@@ -66,6 +66,7 @@ main{max-width:860px;margin:auto;padding:22px 16px 60px}
 <div id="app"></div>
 </main>
 <script>
+window.onerror=function(m){var a=document.getElementById('app');if(a&&!a.innerHTML)a.innerHTML='<p style="color:#c8102e">Error: '+m+'</p>'};
 {
 const Q=[
 // 1 Order of operations
@@ -213,14 +214,14 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.t)return start(b.dataset.t);
   if(b.dataset.j!==undefined&&st.ans[st.i]===undefined){st.ans[st.i]=+b.dataset.j;return render()}
-  if(b.id==='next'){if(st.i<st.order.length-1)st.i++;else st.done=true;render();scrollTo({top:0})}
+  if(b.id==='next'){if(st.i<st.order.length-1)st.i++;else st.done=true;render();window.scrollTo(0,0)}
   if(b.id==='prev'){st.i--;render()}
   if(b.id==='again')start(st.topic);
   if(b.id==='retry'){const w=st.order.filter((it,i)=>st.ans[i]!==0).map(it=>({k:it.k,o:shuffle(it.o)}));st.order=w;st.i=0;st.ans={};st.done=false;render()}
 });
-function save(){try{window.claude?.hot?.snapshot(()=>st)}catch(e){}}
+function save(){try{var h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(function(){return st})}catch(e){}}
 const boot=d=>{if(d&&d.order&&d.order.length){st=d;render()}else start('All')};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+var H=window.claude&&window.claude.hot;if(H&&H.ready)H.ready(boot);else boot(H&&H.data);
 }
 </script>
 </body>

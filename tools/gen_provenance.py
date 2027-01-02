@@ -11,7 +11,7 @@ if os.path.isdir(out): shutil.rmtree(out)
 e = lambda x: html.escape(str(x or ''), quote=True)
 slug = lambda w: w.get('slug') or re.sub(r'^[a-z]+-', '', w['img'])
 
-CSS = """:root{--bg:#f6f2eb;--paper:#fbf8f3;--ink:#4e3324;--mute:#8c7262;--line:#ddd4c8;--accent:#8a5a3c}
+CSS = """:root{--bg:#ffffff;--paper:#ffffff;--ink:#4e3324;--mute:#8c7262;--line:#ddd4c8;--accent:#8a5a3c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,sans-serif;font-size:17px;line-height:1.8}
 @font-face{font-family:Jomhuria;src:url(/fonts/Jomhuria-Regular.ttf) format("truetype");font-display:swap}
 a{color:inherit}img{display:block;max-width:100%}
